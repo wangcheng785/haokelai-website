@@ -37,7 +37,7 @@ function renderShell(active) {
               <a href="index.html#about">品牌简介与文化<span>愿景 · 使命 · 价值观</span></a>
               <a href="index.html#service">6好橙心服务<span>装得好才省心</span></a>
               <a href="index.html#craft">生产工艺与质保<span>68 道质检 · 官方承诺</span></a>
-              <a href="index.html#factory">工厂与展厅<span>实拍图集与资质</span></a>
+              <a href="index.html#factory">工厂与展厅<span>实拍视频与资质</span></a>
               <a href="index.html#catalogs">原版资料下载<span>8 份官方 PDF</span></a>
               <a href="index.html#outlets">全国服务网点<span>20 个公示网点</span></a>
             </div>
@@ -62,7 +62,7 @@ function renderShell(active) {
       <div class="grp">公司与服务</div>
       <a href="index.html">首页</a><a href="index.html#about">品牌简介</a>
       <a href="index.html#service">6好橙心服务</a><a href="index.html#craft">工艺与质保</a>
-      <a href="index.html#factory">工厂实拍</a><a href="index.html#catalogs">原版资料下载</a>
+      <a href="index.html#factory">实拍视频</a><a href="index.html#catalogs">原版资料下载</a>
       <a href="index.html#outlets">服务网点</a>
       <div style="margin-top:22px;color:var(--orange);font-weight:700">☎ ${esc(D.brand.hotline)}</div>
     </div>`;

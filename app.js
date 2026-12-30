@@ -89,9 +89,31 @@ $$('.flow-tabs button').forEach(b => b.addEventListener('click', () => {
 }));
 renderFlow('serviceFlow');
 
-// 工厂实拍与荣誉
-$('#galleryGrid').innerHTML = D.gallery.map(g =>
-  `<div class="gallery-item" data-zoom="${esc(g.img)}" data-cap="${esc(g.title)}"><img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy"><span>${esc(g.title)}</span></div>`).join('');
+// 工厂实拍视频与章节速览
+const video = $('#factoryVideo');
+const chapterSecs = [1, 13, 25, 37, 50, 97];
+const chapters = (D.gallery || [])
+  .filter(g => /^assets\/factory\/video-(\d+)s\.jpg$/.test(g.img))
+  .map(g => ({ img: g.img, title: g.title, sec: +g.img.match(/video-(\d+)s/)[1] }))
+  .filter(c => chapterSecs.includes(c.sec))
+  .sort((a, b) => a.sec - b.sec);
+$('#videoChapters').innerHTML =
+  `<div class="chapters-label">精彩画面速览 · 点击跳转到视频对应位置</div>
+   <div class="chapters-row">${chapters.map(c =>
+     `<button type="button" class="chapter-chip" data-sec="${c.sec}">
+        <img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy">
+        <span class="ch-time">${String(Math.floor(c.sec / 60)).padStart(2, '0')}:${String(c.sec % 60).padStart(2, '0')}</span>
+        <span class="ch-title">${esc(c.title)}</span>
+      </button>`).join('')}</div>`;
+$$('.chapter-chip').forEach(b => b.addEventListener('click', () => {
+  video.currentTime = +b.dataset.sec;
+  video.play().catch(() => {});
+  video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}));
+$('#videoFullBtn').addEventListener('click', () => {
+  if (video.requestFullscreen) video.requestFullscreen();
+  else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+});
 $('#honorGrid').innerHTML = D.honors.map(h =>
   `<div class="honor-card" data-zoom="${esc(h.img)}" data-cap="${esc(h.title)}"><img src="${esc(h.img)}" alt="${esc(h.title)}" loading="lazy"><div><h4>${esc(h.title)}</h4><p>${esc(h.issuer)}</p></div></div>`).join('');
 
