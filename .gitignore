@@ -1,0 +1,8 @@
+# 本地维护与私密上传通道，永不入库
+upload.html
+server.py
+启动好克莱网站.cmd
+上传资料/
+*.pyc
+.DS_Store
+Thumbs.db
