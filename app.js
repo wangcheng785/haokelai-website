@@ -31,16 +31,16 @@ $('#featureGrid').innerHTML = D.products.filter(p => p.cat === '旗舰画册').m
   const idx = productIndexByName(p.name);
   return `<article class="feature-card" data-quick="${idx}">
     <div class="pic"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div>
-    <div class="body"><span class="badge">0${i + 1} · 旗舰单品画册</span><h3 class="serif">${esc(p.name)}</h3>
+    <div class="body"><span class="badge">0${i + 1} · 旗舰单品</span><h3 class="serif">${esc(p.name)}</h3>
     <div class="tagline">${esc(p.tagline || '')}</div>
     <ul>${(p.highlights || []).slice(0, 3).map(h => `<li>${esc(h)}</li>`).join('')}</ul>
-    <span class="cta">点击进入详情页 →</span></div></article>`;
+    <span class="cta">查看产品详情 →</span></div></article>`;
 }).join('');
 
 // 产品中心
 const cats = ['全部', '旗舰画册', '窗系列', '门系列'];
 let activeCat = '全部', activeSub = '', keyword = '';
-$('#catTabs').innerHTML = cats.map(c => `<button class="tab ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+$('#catTabs').innerHTML = cats.map(c => `<button class="tab ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c === '旗舰画册' ? '旗舰单品' : c}</button>`).join('');
 function updateSubOptions() {
   const subs = [...new Set(D.products.filter(p => activeCat === '全部' || p.cat === activeCat).map(p => p.sub))];
   $('#subFilter').innerHTML = '<option value="">全部子系列</option>' + subs.map(s => `<option value="${esc(s)}" ${s === activeSub ? 'selected' : ''}>${esc(s)}</option>`).join('');
@@ -53,7 +53,7 @@ function renderProducts() {
     if (kw && !(p.name + ' ' + (p.highlights || []).join(' ') + ' ' + (p.raw || '') + ' ' + (p.tagline || '')).toLowerCase().includes(kw)) return false;
     return true;
   });
-  $('#prodCount').textContent = `共 ${list.length} 款产品 / 系列（参数来源：${D.brand.name} 官方画册，点击进入独立详情页）`;
+  $('#prodCount').textContent = `共 ${list.length} 款产品 / 系列`;
   $('#prodGrid').innerHTML = list.length ? list.map(({p, idx}) => productCard(p, idx)).join('')
     : '<div class="empty" style="grid-column:1/-1">没有匹配的产品，试试更换关键词或筛选条件</div>';
 }
@@ -98,7 +98,7 @@ const chapters = (D.gallery || [])
   .filter(c => chapterSecs.includes(c.sec))
   .sort((a, b) => a.sec - b.sec);
 $('#videoChapters').innerHTML =
-  `<div class="chapters-label">精彩画面速览 · 点击跳转到视频对应位置</div>
+  `<div class="chapters-label">精彩画面 · 生产基地 / 车间 / 展厅</div>
    <div class="chapters-row">${chapters.map(c =>
      `<button type="button" class="chapter-chip" data-sec="${c.sec}">
         <img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy">
@@ -121,7 +121,7 @@ $('#honorGrid').innerHTML = D.honors.map(h =>
 $('#catalogGrid').innerHTML = D.catalogs.map(c =>
   `<div class="catalog-card"><div class="pic" data-zoom="${esc(c[2])}" data-cap="${esc(c[0])}"><img src="${esc(c[2])}" alt="${esc(c[0])}" loading="lazy"></div>
    <div class="body"><h4>${esc(c[0])}</h4><p>${esc(c[3])}</p>
-   <a class="dl" href="${esc(c[1])}" download>下载 PDF 原版 <span>↓</span></a></div></div>`).join('');
+   <a class="dl" href="${esc(c[1])}" download>下载画册 <span>↓</span></a></div></div>`).join('');
 
 // 服务网点
 const provs = [...new Set(D.outlets.map(o => o[0].split(' · ')[0]))];
@@ -140,13 +140,13 @@ renderOutlets();
 
 // 品牌动态（首页显示最新 6 条，完整列表在 news.html）
 $('#newsGrid').innerHTML = (D.news || []).slice(0, 6).map(n =>
-  `<a class="news-card" href="${esc(n.url)}" target="_blank" rel="noopener"><time>${esc(n.date)}</time><h4>${esc(n.title)}</h4><p>${esc(n.summary)}</p><span class="link">查看官网原文 →</span></a>`).join('');
+  `<a class="news-card" href="${esc(n.url)}" target="_blank" rel="noopener"><time>${esc(n.date)}</time><h4>${esc(n.title)}</h4><p>${esc(n.summary)}</p><span class="link">了解详情 →</span></a>`).join('');
 const smartBox = $('#smartProduction');
 if (smartBox && D.smartProduction) {
   const s = D.smartProduction;
   smartBox.innerHTML = `<div class="en">INTELLIGENT PRODUCTION</div><h3 class="serif">${esc(s.title)}</h3>
     <p>${esc(s.desc)}</p><div class="smart-points">${s.points.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-    <div class="source">资料来源：${esc(s.source)}</div>`;
+    `;
 }
 
 // 旗舰卡片点击：打开快速预览弹层，同时提供独立详情页入口

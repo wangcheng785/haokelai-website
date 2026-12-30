@@ -5,7 +5,7 @@ const portalTabs = `<div class="portal-tabs">
   <a href="doors.html" class="${page==='doors'?'active':''}">门系列</a>
   <a href="glass.html" class="${page==='glass'?'active':''}">玻璃工艺</a>
   <a href="reports.html" class="${page==='reports'?'active':''}">检测报告</a>
-  <a href="index.html#flagship">旗舰画册</a>
+  <a href="index.html#flagship">旗舰单品</a>
 </div>`;
 
 function productLibrary(items) {
@@ -35,7 +35,7 @@ function bindLibrary(items, listElId, countElId) {
   function render() {
     const list = items.filter(({p}) => (!active || p.sub === active) &&
       (!kw || (p.name + ' ' + (p.highlights||[]).join(' ') + ' ' + (p.raw||'') + ' ' + (p.tagline||'')).toLowerCase().includes(kw)));
-    $(countElId).textContent = `共 ${list.length} 款（参数来源：${D.brand.name} 官方画册，点击进入独立详情页）`;
+    $(countElId).textContent = `共 ${list.length} 款`;
     $(listElId).innerHTML = list.length ? list.map(({p, idx}) => productCard(p, idx)).join('')
       : '<div class="empty" style="grid-column:1/-1">没有匹配的产品，试试更换关键词或子系列</div>';
   }
@@ -50,19 +50,19 @@ if (page === 'windows') {
   $('#pageMain').innerHTML = `
     <section class="bg-white"><div class="wrap">
       ${portalTabs}
-      <div class="sec-head"><div><div class="tag">FLAGSHIP WINDOWS</div><h2 class="serif">旗舰窗单品画册</h2>
-      <p>4 本旗舰窗画册，含型材、五金、玻璃与性能参数表，点击进入独立详情页。</p></div></div>
+      <div class="sec-head"><div><div class="tag">FLAGSHIP WINDOWS</div><h2 class="serif">旗舰窗单品</h2>
+      <p>型材、五金、玻璃与性能参数逐项呈现，帮您按需求挑选。</p></div></div>
       <div class="feature-grid" style="grid-template-columns:repeat(4,1fr)">${flagship.map(({p, idx}) => `
         <a class="feature-card" href="product.html?p=${idx}">
           <div class="pic"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div>
-          <div class="body"><span class="badge">旗舰窗画册</span><h3 class="serif">${esc(p.name)}</h3>
+          <div class="body"><span class="badge">旗舰窗单品</span><h3 class="serif">${esc(p.name)}</h3>
           <div class="tagline">${esc(p.tagline||'')}</div>
           <ul>${(p.highlights||[]).slice(0,3).map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
-          <span class="cta">进入详情页 →</span></div></a>`).join('')}</div>
+          <span class="cta">查看详情 →</span></div></a>`).join('')}</div>
     </div></section>
     <section><div class="wrap">
-      <div class="sec-head"><div><div class="tag">WINDOW CATALOG</div><h2 class="serif">全系窗系列（25 款）</h2>
-      <p>按子系列筛选或搜索玻璃配置、壁厚、卖点，点击任意产品进入独立详情页查看原版画册参数。</p></div></div>
+      <div class="sec-head"><div><div class="tag">WINDOW CATALOG</div><h2 class="serif">全系窗系列</h2>
+      <p>可按子系列、玻璃配置、壁厚与卖点筛选，点击产品查看完整参数与实拍。</p></div></div>
       ${productLibrary(windows)}
     </div></section>
     <section class="bg-white"><div class="wrap">
@@ -73,7 +73,7 @@ if (page === 'windows') {
           <a class="btn btn-teal btn-sm" href="glass.html" style="margin-top:16px">进入玻璃工艺专区 →</a></div>
         <div class="info-card"><div class="en">TEST REPORT</div><h3 class="serif">铝合金窗第三方检验报告</h3>
           <p>报告编号 SDBZ-MC2303068，依据 GB/T 8478-2020，含抗风压 9 级、气密 8 级、水密 4 级、保温 8 级、空气声隔声 3 级检测结果。</p>
-          <a class="btn btn-orange btn-sm" href="reports.html" style="margin-top:16px">查看检测报告原件 →</a></div>
+          <a class="btn btn-orange btn-sm" href="reports.html" style="margin-top:16px">查看检测报告 →</a></div>
       </div>
     </div></section>`;
   bindLibrary(windows, '#zoneGrid', '#zoneCount');
@@ -88,22 +88,22 @@ if (page === 'doors') {
     <section class="bg-white"><div class="wrap">
       ${portalTabs}
       <div class="sec-head"><div><div class="tag">FLAGSHIP DOOR</div><h2 class="serif">132侧压系统门</h2>
-      <p>侧压关闭，密封性能更加强悍；完整参数、五金与原版参数页见独立详情页。</p></div></div>
+      <p>侧压关闭，密封性能更加强悍；完整参数与五金配置欢迎查看。</p></div></div>
       <div class="feature-2col">${flagship.map(({p, idx}) => `
         <a class="feature-card" href="product.html?p=${idx}" style="flex-direction:row;align-items:stretch">
           <div class="pic" style="width:42%;height:auto;flex-shrink:0"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div>
-          <div class="body"><span class="badge">旗舰单品画册</span><h3 class="serif">${esc(p.name)}</h3>
+          <div class="body"><span class="badge">旗舰单品</span><h3 class="serif">${esc(p.name)}</h3>
           <div class="tagline">${esc(p.tagline||'')}</div>
           <ul>${(p.highlights||[]).slice(0,4).map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
-          <span class="cta">进入详情页 →</span></div></a>`).join('')}
+          <span class="cta">查看详情 →</span></div></a>`).join('')}
         <div class="info-card"><div class="en">DOOR GLASS</div><h3 class="serif">门系列玻璃与工艺</h3>
           <p>标配 8mm 超白玻起步，灰玻、超白玻、白油砂、灰油砂、超白油砂、超白长虹等多款常用玻璃双面不加钱；部分系列含 4+0.38EVA+4 夹胶玻璃与 60 款工艺玻璃免费。</p>
           <a class="btn btn-teal btn-sm" href="glass.html" style="margin-top:16px">查看玻璃配置明细 →</a></div>
       </div>
     </div></section>
     <section><div class="wrap">
-      <div class="sec-head"><div><div class="tag">DOOR CATALOG</div><h2 class="serif">全系门系列（13 款）</h2>
-      <p>平开门、推拉门、折叠门、极窄门等，点击任意产品进入独立详情页。</p></div></div>
+      <div class="sec-head"><div><div class="tag">DOOR CATALOG</div><h2 class="serif">全系门系列</h2>
+      <p>平开门、推拉门、折叠门、极窄门等，按空间与开启方式挑选。</p></div></div>
       ${productLibrary(doors)}
     </div></section>`;
   bindLibrary(doors, '#zoneGrid', '#zoneCount');
@@ -121,12 +121,12 @@ if (page === 'glass') {
         <article class="pillar">
           <div class="pic" data-zoom="${esc(x.img)}" data-cap="${esc(x.title)}"><img src="${esc(x.img)}" alt="${esc(x.title)}" loading="lazy"></div>
           <div class="body"><div class="en">${esc(x.en)}</div><h3 class="serif">${esc(x.title)}</h3>
-          <p>${esc(x.desc)}</p><div class="source">资料来源：${esc(x.source)}</div></div>
+          <p>${esc(x.desc)}</p></div>
         </article>`).join('')}</div>
     </div></section>
     <section><div class="wrap">
-      <div class="sec-head"><div><div class="tag">CONFIGURATION TABLE</div><h2 class="serif">原版画册玻璃配置对照</h2>
-      <p>以下配置逐项整理自 2026 年门、窗系列画册与检验报告附页，实际交付以选型确认单为准。</p></div></div>
+      <div class="sec-head"><div><div class="tag">CONFIGURATION TABLE</div><h2 class="serif">玻璃配置对照</h2>
+      <p>各系列玻璃配置一览，实际交付以选型确认单为准。</p></div></div>
       ${g.tables.map(t => `<div style="margin-bottom:28px">
         <h3 class="block-title" style="margin-top:0">${esc(t.title)}</h3>
         <div class="table-wrap table-scroll"><table><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>
@@ -156,7 +156,7 @@ if (page === 'reports') {
     <section class="bg-white"><div class="wrap">
       ${portalTabs}
       <div class="sec-head"><div><div class="tag">OFFICIAL TEST REPORT</div><h2 class="serif">第三方检验报告 · 编号 ${esc(r.no)}</h2>
-      <p>检验机构：${esc(r.org)}（${esc(r.marks)}），报告原件三页完整展示，点击可放大查看全部细节。</p></div></div>
+      <p>检验机构：${esc(r.org)}（${esc(r.marks)}），点击报告图片可查看大图。</p></div></div>
       <div class="report-hero">
         <div>
           <div class="info-card" style="padding:0;border:0;background:transparent">
@@ -193,7 +193,7 @@ if (page === 'reports') {
     </div></section>
     <section class="bg-white"><div class="wrap">
       <div class="sec-head"><div><div class="tag">SAMPLE CONFIGURATION</div><h2 class="serif">送检样品配置明细</h2>
-      <p>摘自检验报告附页，可与选购产品配置逐项对照。</p></div></div>
+      <p>检验报告载明的送检配置，选购时可对照实际型号。</p></div></div>
       <div class="table-wrap table-scroll"><table><thead><tr><th>项目</th><th>报告载明配置</th></tr></thead>
       <tbody>${r.config.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join('')}</tbody></table></div>
       <div class="honor-grid" style="margin-top:36px">${D.honors.map(h => `
@@ -224,43 +224,43 @@ if (page === 'product') {
           <img id="mainProdImg" src="${esc(p.img)}" data-zoom="${esc(p.img)}" data-cap="${esc(p.name)}" alt="${esc(p.name)}">
           <div class="thumb-row">
             <div class="thumb active" data-src="${esc(p.img)}" data-cap="${esc(p.name)}"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div>
-            ${p.specImg ? `<div class="thumb" data-src="${esc(p.specImg)}" data-cap="${esc(p.name)} · 原版参数页"><img src="${esc(p.specImg)}" alt="参数页"></div>` : ''}
+            ${p.specImg ? `<div class="thumb" data-src="${esc(p.specImg)}" data-cap="${esc(p.name)} · 参数页"><img src="${esc(p.specImg)}" alt="参数页"></div>` : ''}
           </div>
-          <p style="font-size:11.5px;color:var(--muted);margin-top:10px">原图按完整比例显示，点击图片可放大查看全部细节</p>
+          <p style="font-size:11.5px;color:var(--muted);margin-top:10px">点击图片可查看大图</p>
         </div>
         <div class="detail-title">
           <div><span class="chip">${esc(p.cat)}</span> <span class="chip orange">${esc(p.sub)}</span></div>
           <h1 class="serif">${esc(p.name)}</h1>
           <p style="color:var(--muted);font-size:14px">${esc(p.tagline || '')}</p>
-          <p style="font-size:12px;color:var(--muted);margin-top:8px">资料来源：${esc(p.source || '')}</p>
+          
           ${(p.highlights||[]).length ? `<ul style="list-style:none;display:grid;gap:8px;margin-top:20px">${p.highlights.map(h=>`<li style="font-size:13px;padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--orange)">◆</span>${esc(h)}</li>`).join('')}</ul>` : ''}
           <div class="detail-actions">
             <a class="btn btn-orange" href="tel:${esc(D.brand.hotline)}">☎ 咨询 ${esc(D.brand.hotline)}</a>
             ${p.pdf ? `<a class="btn btn-teal" href="${esc(p.pdf)}" download>下载本系列 PDF ↓</a>` : ''}
             <button class="btn btn-outline" id="copyLinkBtn">复制本页链接</button>
           </div>
-          <div class="note-box" style="margin-top:18px">经营地址：<b>${esc(D.brand.primaryAddress)}</b><br>产品参数以原版画册及实际合同为准；检测报告见 <a href="reports.html" style="color:var(--teal);font-weight:700;text-decoration:underline">检测报告专区</a>。</div>
+          <div class="note-box" style="margin-top:18px">经营地址：<b>${esc(D.brand.primaryAddress)}</b><br>产品参数以官方产品资料及实际合同为准；检测报告见 <a href="reports.html" style="color:var(--teal);font-weight:700;text-decoration:underline">检测报告专区</a>。</div>
         </div>
       </div>
     </div></section>
     <section><div class="wrap">
       ${p.specs && p.specs.length ? `<h2 class="block-title" style="margin-top:0">产品设计与配置参数</h2>
         <div class="spec-grid">${p.specs.map(s=>`<div class="spec-cell"><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('')}</div>` : ''}
-      ${p.performance && p.performance.length ? `<h2 class="block-title">产品性能参数（画册标注）</h2>
+      ${p.performance && p.performance.length ? `<h2 class="block-title">产品性能参数</h2>
         <div class="perf-grid">${p.performance.map(s=>`<div class="perf-cell"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>` : ''}
-      ${p.specImg ? `<h2 class="block-title">原版参数页（完整展示）</h2>
-        <img class="spec-image" src="${esc(p.specImg)}" data-zoom="${esc(p.specImg)}" data-cap="${esc(p.name)} · 原版参数页" alt="${esc(p.name)}原版参数页">` : ''}
-      ${p.sections && p.sections.length ? `<h2 class="block-title">画册完整参数与卖点</h2>
+      ${p.specImg ? `<h2 class="block-title">官方参数页</h2>
+        <img class="spec-image" src="${esc(p.specImg)}" data-zoom="${esc(p.specImg)}" data-cap="${esc(p.name)} · 参数页" alt="${esc(p.name)}参数页">` : ''}
+      ${p.sections && p.sections.length ? `<h2 class="block-title">产品配置与卖点</h2>
         ${p.sections.map(s=>`<div style="margin-bottom:16px"><b style="color:var(--teal);font-size:13.5px">${esc(s.label)}</b>
           <div class="raw-text" style="margin-top:6px">${esc(s.lines.join('\n'))}</div></div>`).join('')}`
-        : (p.raw ? `<h2 class="block-title">画册完整参数与卖点</h2><div class="raw-text">${esc(p.raw)}</div>` : '')}
+        : (p.raw ? `<h2 class="block-title">产品配置与卖点</h2><div class="raw-text">${esc(p.raw)}</div>` : '')}
     </div></section>
     <section class="bg-white"><div class="wrap">
       <div class="sec-head"><div><div class="tag">BUYING CHECKLIST</div><h2 class="serif">选购核对 · 参数、玻璃、检测与质保</h2>
-      <p>选定系列后，建议按下列四项逐项核对，避免只看外观忽略配置。</p></div></div>
+      <p>选定系列后，建议按下列四项重点比较，避免只看外观忽略配置。</p></div></div>
       <div class="checklist">
-        <a href="glass.html"><b>01 · 玻璃配置</b><span>核对中空 / Low-E / 4SG / 夹胶及原片来源，对照玻璃工艺专区原版画册配置表。</span><em>进入玻璃工艺专区 →</em></a>
-        <a href="reports.html"><b>02 · 第三方检测</b><span>检验报告 SDBZ-MC2303068 载明五性结论，仅对应送检样品配置，选购时请核对实际型号。</span><em>查看检测报告原件 →</em></a>
+        <a href="glass.html"><b>01 · 玻璃配置</b><span>了解中空 / Low-E / 4SG / 夹胶及原片选择，对照玻璃工艺专区配置表。</span><em>进入玻璃工艺专区 →</em></a>
+        <a href="reports.html"><b>02 · 第三方检测</b><span>检验报告 SDBZ-MC2303068 载明五性结论，仅对应送检样品配置，选购时请核对实际型号。</span><em>查看检测报告 →</em></a>
         <a href="index.html#craft"><b>03 · 工艺与质保</b><span>68 道质检环节与官方质保承诺书（型材 10 年 / 玻璃 15 年 / 隔热条 20 年 / 终身维护）。</span><em>查看工艺与质保 →</em></a>
         <a href="cases.html#spaces"><b>04 · 空间适配</b><span>按卧室、客厅、厨卫、阳台、阳光房明确关注点，再与实际开启方式和尺寸一并确认。</span><em>查看五大空间选型 →</em></a>
       </div>
@@ -288,12 +288,12 @@ if (page === 'cases') {
   $('#pageMain').innerHTML = `
     <section id="spaces" class="bg-white"><div class="wrap">
       <div class="sec-head"><div><div class="tag">FIVE LIVING SPACES</div><h2 class="serif">五大橙心人居空间 · 选型参考</h2>
-      <p>依据原官网「产品一览」按使用场景整理，帮助您先明确各空间对门窗的关注点，再对应到窗户系列或门系列挑选具体型号。</p></div>
-      <a class="link-more" href="index.html#products">浏览全部 43 款产品 →</a></div>
-      <div class="note-box" style="margin-bottom:24px">说明：原官网五大空间为「场景分类」，并未与单一产品型号一一绑定；下列关注点来自原官网场景描述，具体型号与玻璃五金配置请按实际需求确认。</div>
+      <p>按卧室、客厅、厨卫、阳台与阳光房等使用场景，帮您先明确各空间对门窗的关注点，再挑选合适的系列。</p></div>
+      <a class="link-more" href="index.html#products">查看全系产品 →</a></div>
+      <div class="note-box" style="margin-bottom:24px">说明：以下为场景选型建议，具体型号与玻璃五金配置请结合实际需求与门店确认。</div>
       <div class="space-grid">${(D.spaces||[]).map(s => `
         <article class="space-card" id="space-${esc(s.key)}">
-          <div class="pic" ${s.img ? `data-zoom="${esc(s.img)}" data-cap="${esc(s.name)} · 原官网场景图"` : ''}>
+          <div class="pic" ${s.img ? `data-zoom="${esc(s.img)}" data-cap="${esc(s.name)} · 空间场景"` : ''}>
             ${s.img ? `<img src="${esc(s.img)}" alt="${esc(s.name)}" loading="lazy">` : '<div class="no-img">场景配图待补充</div>'}
           </div>
           <div class="body">
@@ -302,26 +302,26 @@ if (page === 'cases') {
             <div class="scene">适用空间：${esc(s.scene)}</div>
             <div class="feat">${esc(s.features)}</div>
             <p>${esc(s.desc)}</p>
-            <div class="source">资料来源：${esc(s.source)}</div>
+            
             <div style="margin-top:14px"><a class="btn btn-outline btn-sm" href="${esc(s.href)}">查看${s.href==='doors.html'?'门系列':'窗户系列'} →</a></div>
           </div>
         </article>`).join('')}</div>
     </div></section>
     <section id="cases"><div class="wrap">
-      ${D.showroom?.casesBanner ? `<div class="section-banner" data-zoom="${esc(D.showroom.casesBanner)}" data-cap="别墅案例鉴赏 · 原官网横幅"><img src="${esc(D.showroom.casesBanner)}" alt="别墅案例鉴赏" loading="lazy"></div>` : ''}
+      ${D.showroom?.casesBanner ? `<div class="section-banner" data-zoom="${esc(D.showroom.casesBanner)}" data-cap="别墅案例鉴赏"><img src="${esc(D.showroom.casesBanner)}" alt="别墅案例鉴赏" loading="lazy"></div>` : ''}
       <div class="sec-head"><div><div class="tag">CASE APPRECIATION</div><h2 class="serif">别墅案例鉴赏</h2>
-      <p>图片与文字按原官网「案例鉴赏」栏目逐条对应，完整画面不裁切，点击可放大查看原图。</p></div></div>
+      <p>甄选多地真实别墅案例与展厅实拍，为您的家装提供可参照的灵感。</p></div></div>
       <div class="case-grid">${(D.cases||[]).map(c => `
-        <article class="case-card" data-zoom="${esc(c.img)}" data-cap="${esc(c.name)} · 原官网案例图">
+        <article class="case-card" data-zoom="${esc(c.img)}" data-cap="${esc(c.name)} · 案例实拍">
           <div class="pic"><img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy"></div>
           <div class="body"><h3 class="serif">${esc(c.name)}</h3><span>${esc(c.en)}</span><p>${esc(c.desc)}</p></div>
         </article>`).join('')}</div>
-      <p style="font-size:12px;color:var(--muted);margin-top:16px">原官网注明「莱莱案例更新中，敬请期待」，后续新增案例将按实际项目补充。</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:16px">更多真实案例持续更新中，欢迎到店或致电咨询。</p>
     </div></section>
     <section id="showroom" class="bg-white"><div class="wrap">
-      ${D.showroom?.banner ? `<div class="section-banner" data-zoom="${esc(D.showroom.banner)}" data-cap="好克莱门窗体验馆 · 原官网横幅"><img src="${esc(D.showroom.banner)}" alt="好克莱门窗体验馆" loading="lazy"></div>` : ''}
+      ${D.showroom?.banner ? `<div class="section-banner" data-zoom="${esc(D.showroom.banner)}" data-cap="好克莱门窗体验馆"><img src="${esc(D.showroom.banner)}" alt="好克莱门窗体验馆" loading="lazy"></div>` : ''}
       <div class="sec-head"><div><div class="tag">EXHIBITION HALL &amp; STORES</div><h2 class="serif">体验馆 · 展厅与专卖店</h2>
-      <p>原官网「体验馆」栏目公开展厅鉴赏与专卖店风采，可到店实地体验产品与安装工艺。</p></div>
+      <p>展厅与专卖店实拍，欢迎到店实地体验产品质感与安装工艺。</p></div>
       <a class="btn btn-orange btn-sm" href="index.html#outlets">查询就近服务网点 →</a></div>
       <div class="showroom-grid">${(D.showroom?.gallery||[]).map(x => `
         <div class="gallery-item" data-zoom="${esc(x.src)}" data-cap="${esc(x.title)}"><img src="${esc(x.src)}" alt="${esc(x.title)}" loading="lazy"><span>${esc(x.title)}</span></div>`).join('')}</div>
@@ -335,7 +335,7 @@ if (page === 'franchise') {
   const f = D.franchise;
   $('#pageMain').innerHTML = `
     <section class="bg-white"><div class="wrap">
-      ${D.showroom?.franchiseBanner ? `<div class="section-banner" data-zoom="${esc(D.showroom.franchiseBanner)}" data-cap="好克莱门窗招商加盟 · 原官网横幅"><img src="${esc(D.showroom.franchiseBanner)}" alt="好克莱门窗体验馆门头" loading="lazy"></div>` : ''}
+      ${D.showroom?.franchiseBanner ? `<div class="section-banner" data-zoom="${esc(D.showroom.franchiseBanner)}" data-cap="好克莱门窗招商加盟"><img src="${esc(D.showroom.franchiseBanner)}" alt="好克莱门窗体验馆门头" loading="lazy"></div>` : ''}
       <div class="sec-head"><div><div class="tag">9 SUPPORT POLICIES</div><h2 class="serif">9 大帮扶政策支持</h2>
       <p>${esc(f.advantages)}</p></div></div>
       <div class="policy-grid">${f.policies.map((x, i) => `
@@ -349,7 +349,7 @@ if (page === 'franchise') {
     </div></section>
     <section class="bg-white"><div class="wrap">
       <div class="sec-head"><div><div class="tag">PARTNER REQUIREMENTS</div><h2 class="serif">合伙人要求与审核</h2>
-      <p>掘金门窗市场，共享蓝海机遇；以下为原官网公示的合伙人选择评定与审核标准。</p></div></div>
+      <p>掘金门窗市场，共享蓝海机遇；以下为合伙人选择评定与审核标准。</p></div></div>
       <div class="train-grid">${f.partner.map((x, i) => `
         <div class="info-card"><div class="en">REVIEW 0${i+1}</div><h3 class="serif">${esc(x.title)}</h3>
         <ul style="padding-left:18px;margin-top:10px">${x.items.map(y=>`<li style="font-size:13px;line-height:1.9">${esc(y)}</li>`).join('')}</ul></div>`).join('')}</div>
@@ -367,7 +367,7 @@ if (page === 'franchise') {
           <a class="btn btn-ghost" href="index.html#outlets">查询服务网点 →</a>
         </div>
       </div>
-      <p style="font-size:12px;color:var(--muted);margin-top:14px">资料来源：${esc(f.source)}；具体合作政策以总部最新沟通确认为准。</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:14px">具体合作政策以总部最新沟通确认为准。</p>
     </div></section>`;
 }
 
@@ -376,10 +376,10 @@ if (page === 'news') {
   renderCrumb([{name: '品牌动态'}]);
   $('#pageMain').innerHTML = `
     <section class="bg-white"><div class="wrap">
-      <div class="sec-head"><div><div class="tag">NEWS CENTER</div><h2 class="serif">全部动态（${D.news.length} 篇）</h2>
-      <p>按发布时间倒序排列，点击卡片跳转原官网对应文章核实全文。</p></div></div>
+      <div class="sec-head"><div><div class="tag">NEWS CENTER</div><h2 class="serif">品牌动态</h2>
+      <p>按发布时间倒序排列，带您了解好克莱门窗的最新进展。</p></div></div>
       <div class="news-grid news-grid-full">${D.news.map(n => `
-        <a class="news-card" href="${esc(n.url)}" target="_blank" rel="noopener"><time>${esc(n.date)}</time><h4>${esc(n.title)}</h4><p>${esc(n.summary)}</p><span class="link">查看官网原文 →</span></a>`).join('')}</div>
-      <p style="font-size:12px;color:var(--muted);margin-top:20px">原官网「新闻中心」持续更新，更多历史报道可访问 <a href="https://www.hkl-mc.com/18.html" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline">hkl-mc.com/18.html</a> 查阅。</p>
+        <a class="news-card" href="${esc(n.url)}" target="_blank" rel="noopener"><time>${esc(n.date)}</time><h4>${esc(n.title)}</h4><p>${esc(n.summary)}</p><span class="link">了解详情 →</span></a>`).join('')}</div>
+      <p style="font-size:12px;color:var(--muted);margin-top:20px">更多品牌动态持续更新，欢迎致电 ${esc(D.brand.hotline)} 咨询。</p>
     </div></section>`;
 }
